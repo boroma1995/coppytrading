@@ -1,0 +1,347 @@
+Copy Trading Website – Full Detailed Overview (AliceBlue)
+1. Purpose of the Platform
+
+The website enables followers to automatically replicate live trades executed by master trader accounts on AliceBlue, using the followers’ own AliceBlue API credentials, in real time.
+
+The platform acts purely as a technology bridge, not as a broker or fund handler.
+
+2. Key Roles in the System
+2.1 Master Traders
+
+Trade manually or via algo on their AliceBlue account
+
+Their trades are broadcast to the platform in real time
+
+Do NOT access follower funds
+
+Can be:
+
+Verified professionals
+
+Strategy providers
+
+Proprietary trading accounts
+
+2.2 Followers
+
+Users who want to copy trades
+
+They:
+
+Create an account on the website
+
+Add their AliceBlue API Key & Session Token
+
+Choose a master trader
+
+Define risk & quantity rules
+
+Trades execute directly in their own AliceBlue account
+
+2.3 Platform (Your Website)
+
+Monitors master trades
+
+Applies risk rules
+
+Executes mirrored trades on follower accounts
+
+Handles failures, mismatches, and exits
+
+3. User Journey (Follower Side)
+Step 1: Signup & Login
+
+Email / mobile OTP authentication
+
+Dashboard access
+
+Step 2: Add AliceBlue API Credentials
+
+Follower enters:
+
+API Key
+
+User ID
+
+Encrypted Session Token (generated via AliceBlue login)
+
+Security:
+
+Tokens are AES-256 encrypted
+
+Stored securely (never shown again)
+
+Auto-expiry handling
+
+Step 3: Select Master Trader
+
+Follower can see:
+
+Live P&L
+
+Drawdown
+
+Win rate
+
+Trade frequency
+
+Instruments traded (Equity / F&O / MCX)
+
+Step 4: Risk & Copy Settings
+
+Follower defines:
+
+Capital to allocate
+
+Quantity model:
+
+Fixed quantity
+
+Multiplier
+
+Capital ratio
+
+Max daily loss
+
+Max open trades
+
+Allowed segments
+
+Step 5: Start Copy Trading
+
+Once enabled:
+
+Trades replicate automatically
+
+No manual intervention required
+
+4. Master Trade Flow (Core Logic)
+4.1 Trade Detection
+
+The platform listens to master accounts via:
+
+AliceBlue WebSocket (preferred)
+
+OR high-frequency REST polling
+
+Detected events:
+
+New order placed
+
+Order filled
+
+Order modified
+
+Order cancelled
+
+Position closed
+
+4.2 Trade Validation
+
+Before replication:
+
+Is follower copy enabled?
+
+Is market open?
+
+Is symbol allowed?
+
+Is margin sufficient?
+
+Is max loss exceeded?
+
+Only valid trades proceed.
+
+4.3 Trade Replication Engine
+
+For each follower:
+
+Calculate quantity
+
+Adjust price (market/limit logic)
+
+Place order using follower’s API token
+
+Track order ID mapping:
+
+master_order_id → follower_order_id
+
+5. Exit, SL & Target Handling (Critical)
+
+The system must replicate:
+
+Manual exits by master
+
+SL hit
+
+Target hit
+
+Trailing SL updates
+
+Partial exits
+
+This is achieved by:
+
+Real-time order status sync
+
+Position reconciliation every X seconds
+
+6. Failure Handling & Edge Cases
+Common Issues
+
+API failure
+
+Token expired
+
+Margin shortfall
+
+Symbol freeze
+
+Slippage difference
+
+Platform Response
+
+Skip follower safely
+
+Notify follower via dashboard / alert
+
+Continue for others
+
+Auto-disable follower after repeated failures
+
+7. Admin & Monitoring Dashboard
+
+Admins can:
+
+Enable / disable master traders
+
+Pause copy trading globally
+
+View API error rates
+
+Monitor open exposure
+
+Force square-off if needed
+
+Generate compliance reports
+
+8. Technology Architecture
+Backend
+
+Python / Node.js
+
+Async task queue (Celery / BullMQ)
+
+WebSocket listener
+
+Redis for low-latency state
+
+PostgreSQL / MongoDB for storage
+
+Frontend
+
+React / Next.js
+
+Real-time dashboards
+
+Charts & analytics
+
+Infrastructure
+
+Low-latency VPS (Mumbai)
+
+Load balancer
+
+Auto-scaling workers
+
+Failover monitoring
+
+9. Security Measures
+
+API tokens encrypted at rest
+
+HTTPS everywhere
+
+IP whitelisting (if supported)
+
+Rate limiting
+
+Audit logs
+
+No fund access
+
+No order modification without rule checks
+
+10. Revenue Models
+
+Subscription (monthly / quarterly)
+
+Performance-based fee (requires compliance)
+
+Master profit sharing
+
+SaaS licensing
+
+White-label for sub-brokers
+
+11. Compliance & Legal Positioning
+Platform Position
+
+Technology provider
+
+No investment advice
+
+No fund pooling
+
+No guaranteed returns
+
+Required Disclosures
+
+Risk disclaimer
+
+Slippage warning
+
+Market volatility notice
+
+API dependency notice
+
+12. AliceBlue & SEBI Considerations
+
+To operate publicly:
+
+Written approval from AliceBlue
+
+Possible SEBI registration (RA / RIA / PMS)
+
+OR operate as execution-only tech platform
+
+Without approval:
+
+Risk of API revocation
+
+Account suspension
+
+Legal exposure
+
+13. What Makes This Platform Strong
+
+✅ Fully automated
+✅ Scalable
+✅ Broker-integrated
+✅ Risk-controlled
+✅ No custody of funds
+✅ Transparent execution
+
+14. Final Summary
+
+This website is a real-time copy trading automation platform that:
+
+Mirrors master trades to followers
+
+Uses followers’ own AliceBlue accounts
+
+Applies strict risk & validation rules
+
+Operates as a tech intermediary
+
+Requires broker & regulatory clarity before public launch
